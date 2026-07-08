@@ -59,11 +59,15 @@ Pour chacune : query, page, position, impressions, CTR actuel, CTR cible, positi
 Comparer 28j vs 28j-précédents : pages dont clics OU impressions baissent de ≥ 20 %.
 Diagnostic obligatoire : `position_loss` (perte de position mesurable) / `demand_drop` (impressions en baisse, position stable) / `serp_change` (position stable, CTR en chute) / `ai_overview_capture` (impressions en baisse forte sur requêtes info sans perte de position).
 
+**Seuil de bruit** : ignorer les pages dont `clicks_previous < 5` ET `clicks_current < 5` (volumes trop faibles pour un diagnostic de tendance fiable, même en cas de chute relative importante).
+
 ### 3. Cannibalisation
 Requêtes NON-MARQUE où ≥ 2 pages captent chacune ≥ 20 impressions absolues ET ≥ 10 % du total des impressions de la requête. Recommander : fusion / canonical / différenciation d'intention.
 
 ### 4. CTR anormalement bas
 Pages en position 1-5 (donc pas de quick_win) avec CTR observé < 50 % du CTR attendu (courbe ci-dessus). Cause probable + action.
+
+**Tie-break** : quand plusieurs requêtes pointent vers la même page avec des CTR proches, retenir la requête qui a le plus grand volume d'impressions (signal le plus fort).
 
 ### 5. Requêtes émergentes
 Nécessite l'extraction 16 mois. Une requête est "émergente" si TOUTES ces conditions sont vraies :
