@@ -1,0 +1,12 @@
+setup/gsc-oauth-client.json
+setup/gsc-token.json
+data/
+reports/
+briefs/
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+venv/
+*.xlsx~
+.env
