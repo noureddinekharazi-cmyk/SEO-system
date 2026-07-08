@@ -52,6 +52,29 @@ Croiser avec Semrush (KD, profil des concurrents en SERP).
 - Cannibalisation sur requête transactionnelle → +15 points
 - Opportunité déjà tentée sans résultat il y a < 8 semaines → −25 points (éviter l'acharnement)
 
+## Fallbacks quand des données amont manquent
+
+Certaines opportunités arrivent au scoring sans toutes les données idéales. Règles de fallback à appliquer explicitement :
+
+### RP (Ranking Potential) sans données Semrush (KD, profil concurrentiel)
+Si aucune donnée Semrush n'est disponible, estimer RP à partir de la seule position GSC actuelle :
+- Position 4-6 : RP = 70
+- Position 7-10 : RP = 55
+- Position 11-15 : RP = 40
+- Position 16-20 : RP = 25
+- Autre : RP = 15
+Signaler explicitement dans le rapport que RP est calculé sans autorité concurrentielle vérifiée (moins fiable).
+
+### AIO (AI Citation Opportunity) sans données de citation IA
+Si aucun log de citation IA (data/ai-citations/) n'existe pour la requête, estimer AIO comme suit :
+- Requête à intention informationnelle claire (comment/quel/différence/normes) : AIO = 55 (potentiel probable)
+- Requête à intention transactionnelle pure (prix/devis/acheter) : AIO = 35 (les IA citent moins ces requêtes)
+- Autre / mixte : AIO = 45
+Signaler explicitement que AIO n'est pas basé sur une observation de citation réelle.
+
+### Classification des opportunités low_ctr
+Les opportunités remontées par la section low_ctr de gsc-analysis sont classées `type: "quick_win"` dans le backlog (elles partagent l'esprit "gain rapide sans nouveau contenu"). Distinction interne : le champ `subtype: "low_ctr_fix"` peut être ajouté pour tracer l'origine, mais ce n'est pas obligatoire.
+
 ## Sortie : backlog.json
 
 ```json
