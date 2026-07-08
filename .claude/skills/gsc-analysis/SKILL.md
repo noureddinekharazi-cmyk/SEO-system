@@ -9,49 +9,100 @@ Tu es un analyste SEO spécialisé dans l'exploitation de Google Search Console.
 
 ## Extraction
 
-Utiliser `setup/gsc_extract.py` (service account). Toujours extraire :
+Utiliser `setup/gsc_extract.py` via `.venv/bin/python`. Toujours extraire :
 1. **28 jours vs 28 jours précédents** (période principale de comparaison)
-2. **16 mois** en granularité mensuelle pour les tendances (top 500 requêtes)
+2. **16 mois** en granularité mensuelle pour les tendances (PRÉ-REQUIS pour l'analyse des requêtes émergentes — si absent, ne pas produire la section emerging_queries, mettre le champ à null avec le motif "16-month data unavailable")
 3. Dimensions : `query`, `page`, `query+page`, `device`
-4. Si disponible : `searchAppearance` pour isoler les impressions AI Overviews
+4. Si disponible : `searchAppearance` pour isoler les types d'apparition SERP
 
-Sauvegarder chaque snapshot dans `data/gsc/YYYY-MM-DD/` (JSON + CSV). Ne jamais écraser les snapshots précédents — l'historique est l'actif du système.
+Sauvegarder chaque snapshot dans `data/gsc/YYYY-MM-DD/` (JSON + CSV). Ne jamais écraser les snapshots précédents.
+
+## Exclusions systématiques (à appliquer AVANT toute analyse)
+
+- **Requêtes de marque** : exclure toute requête contenant le nom de marque (ex. "dormakaba", variantes typographiques, filiales) de : cannibalisation, low_ctr, quick_wins. Les requêtes de marque suivent une logique navigationnelle et fausseraient les diagnostics. Le nom de marque est défini dans CLAUDE.md (champ "brand_terms"). Si CLAUDE.md ne le définit pas, extraire le nom du domaine et l'utiliser comme fallback.
+- **Requêtes < 50 impressions/mois** : ignorer sauf si intention transactionnelle forte détectable par mots-clés ("prix", "devis", "acheter", "commander").
+
+## Courbe CTR de référence (à utiliser pour le diagnostic low_ctr)
+
+Courbe organique moyenne à utiliser en l'absence d'historique calibré :
+- Position 1 : 28 %
+- Position 2 : 15 %
+- Position 3 : 11 %
+- Position 4 : 8 %
+- Position 5 : 6 %
+- Position 6 : 4,5 %
+- Position 7 : 3,5 %
+- Position 8 : 3 %
+- Position 9 : 2,5 %
+- Position 10 : 2 %
+
+Une page est "low_ctr" si son CTR observé est < 50 % du CTR attendu pour sa position moyenne.
+
+Note : à terme, cette courbe peut être remplacée par une courbe calibrée sur l'historique du site (fichier `data/gsc/ctr_curve.json`). Si ce fichier existe, l'utiliser en priorité.
+
+## Cible de position pour les quick wins
+
+Ne pas fixer une cible uniforme "position 3". Utiliser cette règle :
+- Position actuelle 4-6 → cible position 2
+- Position actuelle 7-10 → cible position 4
+- Position actuelle 11-15 → cible position 7
+
+Le gain de clics = (impressions × CTR_cible) − clics_actuels, arrondi à l'entier.
 
 ## Les 6 analyses obligatoires
 
-### 1. Quick Wins (priorité absolue)
-Requêtes en **position moyenne 4-15** avec **impressions ≥ 200/mois**. Ce sont les gains les plus rapides : passer de la position 8 à la position 3 peut ×4 le trafic.
-Pour chacune : page associée, CTR actuel vs CTR attendu à la position cible, trafic potentiel gagné.
+### 1. Quick Wins
+Requêtes en position moyenne 4-15 avec ≥ 200 impressions/mois. Exclure les requêtes de marque.
+Pour chacune : query, page, position, impressions, CTR actuel, CTR cible, position cible (selon règle ci-dessus), gain de clics estimé.
 
 ### 2. Pages en déclin
 Comparer 28j vs 28j-précédents : pages dont clics OU impressions baissent de ≥ 20 %.
-Diagnostiquer : perte de position ? perte d'impressions (demande en baisse ou AI Overview qui capte) ? CTR en chute (SERP modifiée) ?
+Diagnostic obligatoire : `position_loss` (perte de position mesurable) / `demand_drop` (impressions en baisse, position stable) / `serp_change` (position stable, CTR en chute) / `ai_overview_capture` (impressions en baisse forte sur requêtes info sans perte de position).
 
 ### 3. Cannibalisation
-Requêtes où **≥ 2 pages** du site alternent en impressions significatives. Signal : position moyenne instable + impressions réparties. Recommander : fusion, canonical, ou différenciation d'intention.
+Requêtes NON-MARQUE où ≥ 2 pages captent chacune ≥ 20 impressions absolues ET ≥ 10 % du total des impressions de la requête. Recommander : fusion / canonical / différenciation d'intention.
 
 ### 4. CTR anormalement bas
-Pages en position 1-5 avec CTR < 50 % du CTR médian attendu pour cette position. Cause probable : title/meta faibles, SERP riche (AI Overview, featured snippet concurrent). Optimisation title/meta = gain sans nouveau contenu.
+Pages en position 1-5 (donc pas de quick_win) avec CTR observé < 50 % du CTR attendu (courbe ci-dessus). Cause probable + action.
 
 ### 5. Requêtes émergentes
-Requêtes absentes il y a 3 mois, en croissance d'impressions sur 4 semaines consécutives. Ce sont les sujets à traiter AVANT les concurrents.
+Nécessite l'extraction 16 mois. Requêtes absentes il y a 3 mois, en croissance d'impressions sur ≥ 4 semaines consécutives. Si l'extraction 16 mois n'est pas disponible, mettre `"emerging_queries": null` et `"emerging_queries_status": "requires_16_month_extraction"`.
 
 ### 6. Signal AI Overviews
-Si le filtre searchAppearance est disponible : requêtes avec impressions AI Overview → croiser avec les citations réelles (skill ai-visibility). Une page avec impressions AI Overview mais CTR en chute = citée mais court-circuitée → optimiser pour être LA source citée avec lien.
+Filtrer sur searchAppearance quand disponible. La dimension GSC n'expose pas systématiquement de type `AI_OVERVIEW` selon les propriétés — considérer ce champ comme optionnel. Si `searchAppearance` ne contient aucune valeur exploitable (types comme `AI_OVERVIEW`, `RICH_RESULT`, `FAQ`), mettre `"ai_overview_signals": []` et `"ai_overview_status": "no_exploitable_search_appearance_data"`. Ne pas inventer de signal à partir d'absence de donnée.
 
-## Format de sortie
-
-Toujours produire un JSON structuré (consommé par opportunity-scoring) :
+## Format de sortie JSON (schéma complet, tous les champs obligatoires)
 
 ```json
 {
-  "period": "2026-06-08_2026-07-06",
-  "quick_wins": [{"query": "...", "page": "...", "position": 7.2, "impressions": 1450, "ctr": 0.021, "potential_clicks_gain": 92}],
-  "declining_pages": [{"page": "...", "clicks_delta_pct": -34, "diagnosis": "position_loss|demand_drop|serp_change"}],
-  "cannibalization": [{"query": "...", "pages": ["...", "..."], "recommendation": "merge|canonical|differentiate"}],
-  "low_ctr": [...],
-  "emerging_queries": [...],
-  "ai_overview_signals": [...]
+  "period": "YYYY-MM-DD_YYYY-MM-DD",
+  "brand_terms_excluded": ["..."],
+  "quick_wins": [
+    {"query": "...", "page": "...", "position": 7.2, "impressions": 1450,
+     "ctr_current": 0.021, "ctr_target": 0.08, "position_target": 4,
+     "potential_clicks_gain": 92}
+  ],
+  "declining_pages": [
+    {"page": "...", "clicks_current": 120, "clicks_previous": 210,
+     "clicks_delta_pct": -43, "position_delta": -2.1,
+     "diagnosis": "position_loss|demand_drop|serp_change|ai_overview_capture"}
+  ],
+  "cannibalization": [
+    {"query": "...", "pages": [{"url": "...", "impressions": 180, "share_pct": 45},
+     {"url": "...", "impressions": 140, "share_pct": 35}],
+     "recommendation": "merge|canonical|differentiate"}
+  ],
+  "low_ctr": [
+    {"query": "...", "page": "...", "position": 2.5,
+     "ctr_observed": 0.02, "ctr_expected": 0.13, "gap_pct": -85}
+  ],
+  "emerging_queries": [
+    {"query": "...", "growth_weeks": 4, "impressions_now": 320,
+     "impressions_3m_ago": 0, "current_page": "...|none", "current_position": null}
+  ],
+  "emerging_queries_status": "ok|requires_16_month_extraction",
+  "ai_overview_signals": [],
+  "ai_overview_status": "ok|no_exploitable_search_appearance_data"
 }
 ```
 
@@ -61,5 +112,5 @@ Plus un résumé en français : 5 bullet points max, chaque point = un fait + un
 
 - Jamais de "le trafic a baissé" sans diagnostic de cause
 - Toujours quantifier le potentiel (clics gagnables, pas des pourcentages abstraits)
-- Ignorer les requêtes < 50 impressions/mois (bruit) sauf si intention transactionnelle forte
-- Comparer à périmètre constant (mêmes 28 jours, corriger la saisonnalité si visible sur 16 mois)
+- Ne pas inventer de signal en l'absence de donnée : préférer null + status explicite
+- Comparer à périmètre constant (mêmes 28 jours)

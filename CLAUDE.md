@@ -10,6 +10,7 @@ Système d'exploitation SEO autonome. Ce fichier est la source de vérité busin
 - **Conversion cible** : [demande de devis / lead / vente] — valeur estimée : [XX €]
 - **Objectif du trimestre** : [+X leads/mois organiques, être cité sur les requêtes Y]
 - **Concurrents prioritaires** : [concurrent1.fr, concurrent2.fr, concurrent3.fr]
+- **brand_terms** : ["dormakaba", "dorma", "kaba"]
 
 ## Requêtes cibles pour la visibilité IA (10-20)
 
