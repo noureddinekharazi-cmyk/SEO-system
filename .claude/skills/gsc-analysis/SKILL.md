@@ -76,6 +76,8 @@ Si l'extraction 16 mois n'est pas disponible, mettre `"emerging_queries": null` 
 
 Note : on ne fixe PAS de contrainte de monotonie stricte semaine à semaine — le bruit hebdomadaire au niveau requête individuelle rend ce critère trop restrictif.
 
+**Cas d'apparition ex-nihilo** (moyenne des 4 semaines précédentes = 0) : ne pas calculer de ratio (mettre `"growth_ratio": null` dans le JSON). Placer ces requêtes en tête de la liste emerging_queries, triées entre elles par volume absolu décroissant. Elles sont classées avant les requêtes à ratio fini (croissance mesurable) car représentent un signal plus fort (émergence pure).
+
 ### 6. Signal AI Overviews
 Filtrer sur searchAppearance quand disponible. La dimension GSC n'expose pas systématiquement de type `AI_OVERVIEW` selon les propriétés — considérer ce champ comme optionnel. Si `searchAppearance` ne contient aucune valeur exploitable (types comme `AI_OVERVIEW`, `RICH_RESULT`, `FAQ`), mettre `"ai_overview_signals": []` et `"ai_overview_status": "no_exploitable_search_appearance_data"`. Ne pas inventer de signal à partir d'absence de donnée.
 
