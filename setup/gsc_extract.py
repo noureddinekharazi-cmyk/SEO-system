@@ -1,26 +1,44 @@
 #!/usr/bin/env python3
 """
-SEO OS — Extraction Google Search Console (service account)
+SEO OS — Extraction Google Search Console (OAuth "application de bureau")
+
 Usage:
-  python setup/gsc_extract.py --site https://tondomaine.fr --days 28
-  python setup/gsc_extract.py --site https://tondomaine.fr --months 16   # tendances longues
+  python setup/gsc_extract.py --site https://www.dormakaba.com/fr-fr--days 28
+  python setup/gsc_extract.py --site https://www.dormakaba.com/fr-fr--months 16
 
 Prérequis:
-  pip install google-api-python-client google-auth
-  setup/gsc-credentials.json = clé du service account (ajouté en utilisateur GSC)
+  pip install google-api-python-client google-auth-oauthlib google-auth
+  setup/gsc-oauth-client.json = ID client OAuth "Application de bureau"
+  setup/gsc-token.json = token généré une fois en local (persistant)
 """
 import argparse, json, csv, os
 from datetime import date, timedelta
-from google.oauth2 import service_account
+from google.oauth2.credentials import Credentials
+from google_auth_oauthlib.flow import InstalledAppFlow
+from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
 
 SCOPES = ["https://www.googleapis.com/auth/webmasters.readonly"]
-CREDS = os.path.join(os.path.dirname(__file__), "gsc-credentials.json")
+BASE = os.path.dirname(os.path.abspath(__file__))
+CLIENT_SECRET = os.path.join(BASE, "gsc-oauth-client.json")
+TOKEN_FILE = os.path.join(BASE, "gsc-token.json")
 ROW_LIMIT = 25000
 
 
 def client():
-    creds = service_account.Credentials.from_service_account_file(CREDS, scopes=SCOPES)
+    creds = None
+    if os.path.exists(TOKEN_FILE):
+        creds = Credentials.from_authorized_user_file(TOKEN_FILE, SCOPES)
+    if not creds or not creds.valid:
+        if creds and creds.expired and creds.refresh_token:
+            creds.refresh(Request())
+            with open(TOKEN_FILE, "w") as f:
+                f.write(creds.to_json())
+        else:
+            flow = InstalledAppFlow.from_client_secrets_file(CLIENT_SECRET, SCOPES)
+            creds = flow.run_local_server(port=0)
+            with open(TOKEN_FILE, "w") as f:
+                f.write(creds.to_json())
     return build("searchconsole", "v1", credentials=creds)
 
 
@@ -64,7 +82,7 @@ def main():
 
     svc = client()
     today = date.today()
-    lag = 2  # GSC a ~2 jours de latence
+    lag = 2
     end = today - timedelta(days=lag)
     outdir = f"data/gsc/{today.isoformat()}"
 
@@ -74,7 +92,6 @@ def main():
         save(query(svc, args.site, start, end, ["date", "query"]), outdir, "monthly_trends", ["date", "query"])
         return
 
-    # Période courante + période précédente (comparaison à périmètre constant)
     cur_start = end - timedelta(days=args.days - 1)
     prev_end = cur_start - timedelta(days=1)
     prev_start = prev_end - timedelta(days=args.days - 1)
@@ -87,7 +104,6 @@ def main():
 
     save(query(svc, args.site, cur_start, end, ["device"]), outdir, "current_devices", ["device"])
 
-    # AI Overviews (searchAppearance) — disponible selon les propriétés
     try:
         rows = query(svc, args.site, cur_start, end, ["searchAppearance"])
         save(rows, outdir, "search_appearance", ["searchAppearance"])
