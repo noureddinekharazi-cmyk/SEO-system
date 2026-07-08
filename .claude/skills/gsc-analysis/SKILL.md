@@ -66,7 +66,15 @@ Requêtes NON-MARQUE où ≥ 2 pages captent chacune ≥ 20 impressions absolues
 Pages en position 1-5 (donc pas de quick_win) avec CTR observé < 50 % du CTR attendu (courbe ci-dessus). Cause probable + action.
 
 ### 5. Requêtes émergentes
-Nécessite l'extraction 16 mois. Requêtes absentes il y a 3 mois, en croissance d'impressions sur ≥ 4 semaines consécutives. Si l'extraction 16 mois n'est pas disponible, mettre `"emerging_queries": null` et `"emerging_queries_status": "requires_16_month_extraction"`.
+Nécessite l'extraction 16 mois. Une requête est "émergente" si TOUTES ces conditions sont vraies :
+- **Absente ou marginale il y a 3 mois** : impressions cumulées sur les semaines t-13 à t-10 < 20 (seuil de bruit)
+- **Tendance haussière robuste** (test de moyenne mobile, résistant au bruit hebdomadaire) : moyenne des 4 dernières semaines ≥ 2× la moyenne des 4 semaines précédentes
+- **Volume actuel significatif** : moyenne des 4 dernières semaines ≥ 30 impressions/semaine
+- **Non-marque** : filtre brand_terms appliqué
+
+Si l'extraction 16 mois n'est pas disponible, mettre `"emerging_queries": null` et `"emerging_queries_status": "requires_16_month_extraction"`.
+
+Note : on ne fixe PAS de contrainte de monotonie stricte semaine à semaine — le bruit hebdomadaire au niveau requête individuelle rend ce critère trop restrictif.
 
 ### 6. Signal AI Overviews
 Filtrer sur searchAppearance quand disponible. La dimension GSC n'expose pas systématiquement de type `AI_OVERVIEW` selon les propriétés — considérer ce champ comme optionnel. Si `searchAppearance` ne contient aucune valeur exploitable (types comme `AI_OVERVIEW`, `RICH_RESULT`, `FAQ`), mettre `"ai_overview_signals": []` et `"ai_overview_status": "no_exploitable_search_appearance_data"`. Ne pas inventer de signal à partir d'absence de donnée.
