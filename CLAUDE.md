@@ -16,6 +16,15 @@ Le formulaire de contact/devis est hébergé sur `https://www.dormakaba.com/fr-f
 - La mesure des conversions se fait via GA4 (hors périmètre de ce système à ce stade)
 - Le funnel type organique = page catégorie/fiche produit → menu → formulaire contact
 
+### Note structurelle — split de tracking .fr vs .com (à trancher fin juillet 2026)
+Constat du run de 2026-07-08 : les citations IA de dormakaba (tests sur 20 requêtes cibles) pointent systématiquement vers [www.dormakaba.com](https://www.dormakaba.com), jamais vers [www.dormakaba.fr](https://www.dormakaba.fr). Le tracking GSC actuel (`sc-domain:dormakaba.fr`) sous-représente donc potentiellement une partie de la performance réelle en France.
+
+Investigation à mener : identifier si les citations `.com` renvoient vers le contenu français (`dormakaba.com/fr-fr/...`) ou vers le contenu anglais international (`.com/en/...`), et arbitrer la stratégie :
+- Cas contenu FR sur `.com` : envisager la fusion des propriétés GSC + audit hreflang/canonical
+- Cas contenu EN sur `.com` sur requêtes FR : problème de compétitivité du contenu FR, à traiter par production/optimisation de contenu
+
+Cette décision est en attente — le système continue de tracker `sc-domain:dormakaba.fr` jusqu'à arbitrage.
+
 ### Valeur d'un lead qualifié
 Fourchette large : 10 k€ à 1 M€ selon la taille du projet (petits installateurs → grands comptes bâtiment tertiaire).
 
@@ -86,6 +95,20 @@ Pages à intention d'achat B2B — leur BI est calculé à 85-100.
 - `/.../ferme-portes-et-verrouillages/verrouillage/em-ventouses-electromagnetiques--do_9904`
 
 **Pages institutionnelles (BI 30-50)** : `/a-propos-de`, `/service` — présentes au reporting mais pas des priorités d'optimisation SEO tant que les pages produits n'ont pas été traitées.
+
+## 4b. Experts dormakaba pour signature de contenu
+
+Le content-strategist utilise cette liste pour renseigner le champ `author` du schema Article/FAQPage des briefs. Un expert doit être une personne réelle ayant accepté que son nom soit utilisé comme auteur des contenus dormakaba.fr.
+
+⚠️ À COMPLÉTER PAR OUSSAMA — Format attendu :
+- **Nom Prénom** — Fonction précise — Cluster(s) d'expertise principal(aux)
+
+Exemple :
+- **Jean Dupont** — Directeur Technique dormakaba France — Clusters 1, 2, 3 (ferme-portes, portes automatiques, portes tambour)
+- **Marie Martin** — Responsable Produit Contrôle d'Accès — Clusters 5, 6, 8 (contrôle d'accès, couloirs, hôtellerie)
+- **Pierre Bernard** — Expert Sécurité Incendie & PMR — Cluster 7 (réglementaire)
+
+Tant que cette section n'est pas complétée, le content-strategist doit signaler l'auteur comme "à confirmer" dans les briefs et lever une décision humaine dans le rapport lundi.
 
 ## 5. Requêtes cibles pour la visibilité IA (20 requêtes)
 
