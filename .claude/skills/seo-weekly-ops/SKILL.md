@@ -18,6 +18,8 @@ Séquence stricte :
 6. Écrire `reports/YYYY-WW-monday-plan.md` :
    - Executive summary (5 lignes max)
    - TOP 3 de la semaine avec briefs liés
+   - Analyse GSC — points saillants
+   - Signaux marché (informationnel, non-actionnable) : pages/requêtes en déclin diagnostiquées `demand_drop`. Format synthétique, 3-5 lignes maximum, uniquement les tendances significatives, avec interprétation macro-secteur (saisonnalité, cycle B2B, ralentissement segment). Ne génère JAMAIS de recommandation d'action ici — c'est un signal informationnel pour la direction, pas un item de backlog.
    - Décisions humaines requises (section explicite, questions fermées)
 
 ## Routine VENDREDI — Audit & Reporting
@@ -52,6 +54,8 @@ Chaque problème = gravité (critique/majeur/mineur) + fix précis + effort. Les
 ## 3. Santé technique — problèmes nouveaux/résolus
 ## 4. Visibilité IA — citations gagnées/perdues, mouvement concurrents
 ## 5. Tendances GSC — 3 signaux maximum, seulement les significatifs
+## 5b. Signaux marché (informationnel, non-actionnable)
+   Pages/requêtes en déclin diagnostiquées `demand_drop` (baisse de marché, pas de perte SEO). Format synthétique : 3-5 lignes maximum, uniquement les tendances significatives, avec interprétation macro-secteur (saisonnalité, cycle B2B, ralentissement segment). Ne génère JAMAIS de recommandation d'action ici — c'est un signal informationnel pour la direction, pas un item de backlog.
 ## 6. PLAN D'ACTION SEMAINE PROCHAINE
    TOP 5 priorisé : action, responsable (toi/système), effort, résultat attendu
 ## 7. Décisions requises (questions fermées : oui/non ou choix A/B)
