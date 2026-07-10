@@ -5,7 +5,10 @@ Système d'exploitation SEO autonome. Ce fichier est la source de vérité busin
 ## 1. Contexte business
 
 - **Site** : https://www.dormakaba.fr
-- **Propriété GSC** : `sc-domain:dormakaba.fr` (à utiliser comme argument `--site` du script d'extraction)
+- **Propriété GSC** : `https://www.dormakaba.com/fr-fr/` (à utiliser comme argument `--site` du script d'extraction)
+
+> **Note historique** : la seule propriété GSC accessible est https://www.dormakaba.com/fr-fr/. Le système suit donc directement le contenu français réel (dormakaba.fr redirige au niveau infrastructure vers cette URL). Il n'y a pas de split d'autorité à gérer — la note structurelle ci-dessous documente uniquement la préférence des IA entre contenu FR et EN, pas un problème de tracking.
+
 - **Activité** : solutions de contrôle d'accès, portes automatiques, ferme-portes, serrures et systèmes de sécurité pour bâtiments professionnels (B2B).
 - **brand_terms** : `["dormakaba", "dorma", "kaba"]`
 
@@ -16,14 +19,14 @@ Le formulaire de contact/devis est hébergé sur `https://www.dormakaba.com/fr-f
 - La mesure des conversions se fait via GA4 (hors périmètre de ce système à ce stade)
 - Le funnel type organique = page catégorie/fiche produit → menu → formulaire contact
 
-### Note structurelle — split de tracking .fr vs .com (à trancher fin juillet 2026)
-Constat du run de 2026-07-08 : les citations IA de dormakaba (tests sur 20 requêtes cibles) pointent systématiquement vers [www.dormakaba.com](https://www.dormakaba.com), jamais vers [www.dormakaba.fr](https://www.dormakaba.fr). Le tracking GSC actuel (`sc-domain:dormakaba.fr`) sous-représente donc potentiellement une partie de la performance réelle en France.
+### Note structurelle — compétitivité contenu FR vs EN sur .com (à trancher fin juillet 2026)
+Constat du run de 2026-07-08 : les citations IA de dormakaba (tests sur 20 requêtes cibles) pointent systématiquement vers [www.dormakaba.com](https://www.dormakaba.com), et il reste à confirmer si elles renvoient vers le contenu français (`/fr-fr/...`, déjà suivi par GSC) ou vers le contenu anglais international (`/en/...`). Ce n'est pas un problème de propriété GSC à basculer — la propriété `https://www.dormakaba.com/fr-fr/` suit déjà le bon périmètre — mais potentiellement un problème de compétitivité du contenu FR face au contenu EN dans les citations IA.
 
 Investigation à mener : identifier si les citations `.com` renvoient vers le contenu français (`dormakaba.com/fr-fr/...`) ou vers le contenu anglais international (`.com/en/...`), et arbitrer la stratégie :
-- Cas contenu FR sur `.com` : envisager la fusion des propriétés GSC + audit hreflang/canonical
-- Cas contenu EN sur `.com` sur requêtes FR : problème de compétitivité du contenu FR, à traiter par production/optimisation de contenu
+- Cas contenu FR déjà cité : pas d'action de tracking nécessaire, suivre l'évolution normalement
+- Cas contenu EN cité sur des requêtes FR : problème de compétitivité du contenu FR, à traiter par production/optimisation de contenu (hreflang, autorité thématique, fraîcheur)
 
-Cette décision est en attente — le système continue de tracker `sc-domain:dormakaba.fr` jusqu'à arbitrage.
+Cette décision est en attente — le système continue de tracker `https://www.dormakaba.com/fr-fr/` en attendant l'arbitrage sur la stratégie de contenu.
 
 ### Valeur d'un lead qualifié
 Fourchette large : 10 k€ à 1 M€ selon la taille du projet (petits installateurs → grands comptes bâtiment tertiaire).
@@ -96,19 +99,39 @@ Pages à intention d'achat B2B — leur BI est calculé à 85-100.
 
 **Pages institutionnelles (BI 30-50)** : `/a-propos-de`, `/service` — présentes au reporting mais pas des priorités d'optimisation SEO tant que les pages produits n'ont pas été traitées.
 
-## 4b. Experts dormakaba pour signature de contenu
+## 4b. Attribution des experts à la validation (post-brief)
 
-Le content-strategist utilise cette liste pour renseigner le champ `author` du schema Article/FAQPage des briefs. Un expert doit être une personne réelle ayant accepté que son nom soit utilisé comme auteur des contenus dormakaba.fr.
+Les experts dormakaba ne sont PAS attribués automatiquement par le content-strategist lors de la génération des briefs. Ils sont attribués par Oussama au moment de la validation humaine du contenu produit à partir du brief.
 
-⚠️ À COMPLÉTER PAR OUSSAMA — Format attendu :
-- **Nom Prénom** — Fonction précise — Cluster(s) d'expertise principal(aux)
+### Règle pour le content-strategist
+Lors de la génération d'un brief, laisser le champ `author` du schema JSON-LD avec cette valeur explicite :
 
-Exemple :
-- **Jean Dupont** — Directeur Technique dormakaba France — Clusters 1, 2, 3 (ferme-portes, portes automatiques, portes tambour)
-- **Marie Martin** — Responsable Produit Contrôle d'Accès — Clusters 5, 6, 8 (contrôle d'accès, couloirs, hôtellerie)
-- **Pierre Bernard** — Expert Sécurité Incendie & PMR — Cluster 7 (réglementaire)
+```json
+"author": {
+  "@type": "Person",
+  "name": "TO_BE_ASSIGNED_AT_VALIDATION",
+  "jobTitle": "TO_BE_ASSIGNED_AT_VALIDATION"
+}
+```
 
-Tant que cette section n'est pas complétée, le content-strategist doit signaler l'auteur comme "à confirmer" dans les briefs et lever une décision humaine dans le rapport lundi.
+Ne PAS lever de décision humaine dans le rapport lundi pour l'attribution d'auteur — ce n'est plus une décision bloquante, mais un geste post-validation.
+
+### Commande d'attribution
+Quand Oussama valide un contenu et souhaite y attacher un expert, il utilise la commande naturelle suivante à Claude Code :
+
+> "Attribue l'expert [Nom Prénom, Fonction] au brief/contenu [nom du fichier ou URL]. Applique la substitution dans le schema JSON-LD (name + jobTitle), ajoute une bio courte de 1-2 phrases en tête ou pied d'article, et propose-moi le contenu final prêt à publier."
+
+Claude Code doit alors :
+1. Localiser le fichier du brief ou du contenu concerné
+2. Remplacer les deux TO_BE_ASSIGNED_AT_VALIDATION par les vraies valeurs
+3. Générer une bio courte cohérente avec la fonction et le cluster du brief
+4. Retourner le contenu final actualisé (ne pas commit automatiquement — Oussama valide et publie)
+
+### Historique des experts utilisés (à alimenter au fil des attributions)
+Cette section se remplira au fur et à mesure que des experts seront attribués et validés. Format à chaque nouvel expert utilisé :
+- **Nom Prénom** — Fonction officielle — Clusters d'expertise — Date de première attribution — Contenu associé
+
+(Aucun expert enregistré pour l'instant — la liste s'alimente naturellement à chaque validation.)
 
 ## 5. Requêtes cibles pour la visibilité IA (20 requêtes)
 
@@ -159,7 +182,7 @@ Un brief produit par content-strategist doit **toujours contenir les deux niveau
 ## 7. Règles opérationnelles
 
 ### Extraction GSC
-- Utiliser `.venv/bin/python setup/gsc_extract.py --site sc-domain:dormakaba.fr`
+- Utiliser `.venv/bin/python setup/gsc_extract.py --site https://www.dormakaba.com/fr-fr/`
 - Environnement Python isolé dans `.venv/` (venv du projet, ne jamais utiliser le Python système)
 - Ne JAMAIS écraser les snapshots dans `data/gsc/` — chaque snapshot est daté et conservé pour la calibration prédiction vs réalité
 
@@ -183,7 +206,7 @@ Voir §8.
 
 ### ROUTINE LUNDI — Analyse & Priorisation
 1. `.venv/bin/pip install --quiet google-api-python-client google-auth-oauthlib google-auth openpyxl` (si venv fraîchement recréé)
-2. `.venv/bin/python setup/gsc_extract.py --site sc-domain:dormakaba.fr --days 28`
+2. `.venv/bin/python setup/gsc_extract.py --site https://www.dormakaba.com/fr-fr/ --days 28`
 3. Une fois par mois (le premier lundi) : lancer aussi `--months 16` pour rafraîchir la base tendancielle
 4. Subagent **gsc-analyst** : analyse du snapshot du jour (skill gsc-analysis)
 5. Subagent **ai-visibility-analyst** : tests des 20 requêtes cibles du §5 sur AI Overviews / Perplexity / ChatGPT (skill ai-visibility)
@@ -193,7 +216,7 @@ Voir §8.
 
 ### ROUTINE VENDREDI — Audit & Reporting
 1. Subagent **tech-seo-auditor** : audit technique (skill seo-weekly-ops)
-2. `.venv/bin/python setup/gsc_extract.py --site sc-domain:dormakaba.fr --days 7` → deltas sur pages traitées
+2. `.venv/bin/python setup/gsc_extract.py --site https://www.dormakaba.com/fr-fr/ --days 7` → deltas sur pages traitées
 3. Subagent **ai-visibility-analyst** en mode re-test → citations gagnées/perdues
 4. Subagent **seo-reporter** : mise à jour des `measured_result` du backlog + rapport (skill opportunity-scoring + seo-weekly-ops)
 5. Écrire `reports/YYYY-WW-friday-report.md` et `reports/YYYY-WW-report.xlsx`

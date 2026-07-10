@@ -18,8 +18,8 @@
 Exécute la ROUTINE LUNDI définie dans CLAUDE.md §8, étape par étape, sans t'écarter du process.
 
 1. Vérifie que .venv existe et est fonctionnel. Si non, recrée-le avec les dépendances (google-api-python-client, google-auth-oauthlib, google-auth, openpyxl).
-2. Lance l'extraction GSC 28 jours : .venv/bin/python setup/gsc_extract.py --site sc-domain:dormakaba.fr --days 28
-3. Si aujourd'hui est le premier lundi du mois, lance AUSSI l'extraction 16 mois : .venv/bin/python setup/gsc_extract.py --site sc-domain:dormakaba.fr --months 16
+2. Lance l'extraction GSC 28 jours : .venv/bin/python setup/gsc_extract.py --site https://www.dormakaba.com/fr-fr/ --days 28
+3. Si aujourd'hui est le premier lundi du mois, lance AUSSI l'extraction 16 mois : .venv/bin/python setup/gsc_extract.py --site https://www.dormakaba.com/fr-fr/ --months 16
 4. Utilise en PARALLÈLE le subagent gsc-analyst (skill gsc-analysis) et le subagent ai-visibility-analyst (skill ai-visibility, 20 requêtes cibles CLAUDE.md §5).
 5. Une fois les deux terminés, utilise le subagent seo-reporter (skill opportunity-scoring) — appliquer le lead_size_indicator, respecter la mise à jour incrémentale de backlog.json.
 6. Sur le TOP 3 recommandé, utilise le subagent content-strategist (skill seo-brief-generator, 12 sections rédigées, briefs dans briefs/YYYY-WW-*.md).
@@ -37,7 +37,7 @@ Exécute la ROUTINE VENDREDI définie dans CLAUDE.md §8, étape par étape.
 
 1. Vérifie .venv fonctionnel.
 2. Utilise le subagent tech-seo-auditor (skill seo-weekly-ops, grille complète : accès IA, indexation, structure, performance, contenu).
-3. Lance l'extraction GSC 7 jours : .venv/bin/python setup/gsc_extract.py --site sc-domain:dormakaba.fr --days 7
+3. Lance l'extraction GSC 7 jours : .venv/bin/python setup/gsc_extract.py --site https://www.dormakaba.com/fr-fr/ --days 7
 4. Utilise le subagent ai-visibility-analyst en mode re-test — compare aux logs data/ai-citations/ précédents pour identifier citations gagnées/perdues.
 5. Utilise le subagent seo-reporter pour :
    - Mettre à jour measured_result dans backlog.json pour les opportunités traitées cette semaine

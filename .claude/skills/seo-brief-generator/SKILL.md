@@ -56,7 +56,9 @@ JSON-LD à implémenter (Article + FAQPage minimum ; HowTo/Product selon intenti
 5-10 liens : depuis quelles pages existantes (ancres exactes fournies) et vers quelles pages. Ancres descriptives, jamais "cliquez ici".
 
 ## 11. Spécifications
-Longueur cible (basée sur la SERP, pas arbitraire), title (< 60 car.), meta description (< 155 car., avec bénéfice), slug, auteur nommé avec bio.
+Longueur cible (basée sur la SERP, pas arbitraire), title (< 60 car.), meta description (< 155 car., avec bénéfice), slug.
+
+**Auteur du contenu** : ne PAS attribuer d'expert lors de la génération du brief. Utiliser les valeurs placeholder "TO_BE_ASSIGNED_AT_VALIDATION" dans le schema JSON-LD (champs name et jobTitle). L'attribution se fait lors de la validation humaine post-production selon la règle définie dans CLAUDE.md §4b.
 
 ## 12. Checklist de validation
 - [ ] Réponse principale dans le premier paragraphe
