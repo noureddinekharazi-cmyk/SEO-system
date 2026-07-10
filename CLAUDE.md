@@ -5,9 +5,9 @@ Système d'exploitation SEO autonome. Ce fichier est la source de vérité busin
 ## 1. Contexte business
 
 - **Site** : https://www.dormakaba.fr
-- **Propriété GSC** : `https://www.dormakaba.com/fr-fr/` (à utiliser comme argument `--site` du script d'extraction)
+- **Propriété GSC** : `https://www.dormakaba.com/fr-fr` (à utiliser comme argument `--site` du script d'extraction)
 
-> **Note historique** : la seule propriété GSC accessible est https://www.dormakaba.com/fr-fr/. Le système suit donc directement le contenu français réel (dormakaba.fr redirige au niveau infrastructure vers cette URL). Il n'y a pas de split d'autorité à gérer — la note structurelle ci-dessous documente uniquement la préférence des IA entre contenu FR et EN, pas un problème de tracking.
+> **Note historique** : la seule propriété GSC accessible est https://www.dormakaba.com/fr-fr. Le système suit donc directement le contenu français réel (dormakaba.fr redirige au niveau infrastructure vers cette URL). Il n'y a pas de split d'autorité à gérer — la note structurelle ci-dessous documente uniquement la préférence des IA entre contenu FR et EN, pas un problème de tracking.
 
 - **Activité** : solutions de contrôle d'accès, portes automatiques, ferme-portes, serrures et systèmes de sécurité pour bâtiments professionnels (B2B).
 - **brand_terms** : `["dormakaba", "dorma", "kaba"]`
@@ -20,13 +20,13 @@ Le formulaire de contact/devis est hébergé sur `https://www.dormakaba.com/fr-f
 - Le funnel type organique = page catégorie/fiche produit → menu → formulaire contact
 
 ### Note structurelle — compétitivité contenu FR vs EN sur .com (à trancher fin juillet 2026)
-Constat du run de 2026-07-08 : les citations IA de dormakaba (tests sur 20 requêtes cibles) pointent systématiquement vers [www.dormakaba.com](https://www.dormakaba.com), et il reste à confirmer si elles renvoient vers le contenu français (`/fr-fr/...`, déjà suivi par GSC) ou vers le contenu anglais international (`/en/...`). Ce n'est pas un problème de propriété GSC à basculer — la propriété `https://www.dormakaba.com/fr-fr/` suit déjà le bon périmètre — mais potentiellement un problème de compétitivité du contenu FR face au contenu EN dans les citations IA.
+Constat du run de 2026-07-08 : les citations IA de dormakaba (tests sur 20 requêtes cibles) pointent systématiquement vers [www.dormakaba.com](https://www.dormakaba.com), et il reste à confirmer si elles renvoient vers le contenu français (`/fr-fr/...`, déjà suivi par GSC) ou vers le contenu anglais international (`/en/...`). Ce n'est pas un problème de propriété GSC à basculer — la propriété `https://www.dormakaba.com/fr-fr` suit déjà le bon périmètre — mais potentiellement un problème de compétitivité du contenu FR face au contenu EN dans les citations IA.
 
 Investigation à mener : identifier si les citations `.com` renvoient vers le contenu français (`dormakaba.com/fr-fr/...`) ou vers le contenu anglais international (`.com/en/...`), et arbitrer la stratégie :
 - Cas contenu FR déjà cité : pas d'action de tracking nécessaire, suivre l'évolution normalement
 - Cas contenu EN cité sur des requêtes FR : problème de compétitivité du contenu FR, à traiter par production/optimisation de contenu (hreflang, autorité thématique, fraîcheur)
 
-Cette décision est en attente — le système continue de tracker `https://www.dormakaba.com/fr-fr/` en attendant l'arbitrage sur la stratégie de contenu.
+Cette décision est en attente — le système continue de tracker `https://www.dormakaba.com/fr-fr` en attendant l'arbitrage sur la stratégie de contenu.
 
 ### Valeur d'un lead qualifié
 Fourchette large : 10 k€ à 1 M€ selon la taille du projet (petits installateurs → grands comptes bâtiment tertiaire).
@@ -182,7 +182,7 @@ Un brief produit par content-strategist doit **toujours contenir les deux niveau
 ## 7. Règles opérationnelles
 
 ### Extraction GSC
-- Utiliser `.venv/bin/python setup/gsc_extract.py --site https://www.dormakaba.com/fr-fr/`
+- Utiliser `.venv/bin/python setup/gsc_extract.py --site https://www.dormakaba.com/fr-fr`
 - Environnement Python isolé dans `.venv/` (venv du projet, ne jamais utiliser le Python système)
 - Ne JAMAIS écraser les snapshots dans `data/gsc/` — chaque snapshot est daté et conservé pour la calibration prédiction vs réalité
 
@@ -206,7 +206,7 @@ Voir §8.
 
 ### ROUTINE LUNDI — Analyse & Priorisation
 1. `.venv/bin/pip install --quiet google-api-python-client google-auth-oauthlib google-auth openpyxl` (si venv fraîchement recréé)
-2. `.venv/bin/python setup/gsc_extract.py --site https://www.dormakaba.com/fr-fr/ --days 28`
+2. `.venv/bin/python setup/gsc_extract.py --site https://www.dormakaba.com/fr-fr --days 28`
 3. Une fois par mois (le premier lundi) : lancer aussi `--months 16` pour rafraîchir la base tendancielle
 4. Subagent **gsc-analyst** : analyse du snapshot du jour (skill gsc-analysis)
 5. Subagent **ai-visibility-analyst** : tests des 20 requêtes cibles du §5 sur AI Overviews / Perplexity / ChatGPT (skill ai-visibility)
@@ -216,7 +216,7 @@ Voir §8.
 
 ### ROUTINE VENDREDI — Audit & Reporting
 1. Subagent **tech-seo-auditor** : audit technique (skill seo-weekly-ops)
-2. `.venv/bin/python setup/gsc_extract.py --site https://www.dormakaba.com/fr-fr/ --days 7` → deltas sur pages traitées
+2. `.venv/bin/python setup/gsc_extract.py --site https://www.dormakaba.com/fr-fr --days 7` → deltas sur pages traitées
 3. Subagent **ai-visibility-analyst** en mode re-test → citations gagnées/perdues
 4. Subagent **seo-reporter** : mise à jour des `measured_result` du backlog + rapport (skill opportunity-scoring + seo-weekly-ops)
 5. Écrire `reports/YYYY-WW-friday-report.md` et `reports/YYYY-WW-report.xlsx`
