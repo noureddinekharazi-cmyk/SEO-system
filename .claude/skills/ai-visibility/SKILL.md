@@ -34,7 +34,15 @@ Pour chaque requête où un concurrent est cité et pas nous, produire un diagno
 
 ## Vérifications techniques systématiques
 
-- **robots.txt** : GPTBot, PerplexityBot, ClaudeBot, Google-Extended, OAI-SearchBot NON bloqués. Un bot bloqué = visibilité zéro sur cette plateforme = alerte critique, avant toute autre recommandation.
+- **robots.txt** : vérifier l'accessibilité de https://www.[domaine]/robots.txt et l'absence de blocage sur les User-Agents des bots IA (GPTBot, PerplexityBot, ClaudeBot, Google-Extended, OAI-SearchBot).
+
+  **Distinguer impérativement deux types d'échec** :
+
+  a) **Échec réel côté site** : le serveur du site répond directement avec un code d'erreur (403, 404, 500), avec un Content-Type et Content-Length cohérents avec une vraie réponse serveur, et une chaîne de connexion qui atteint le serveur cible (visible via curl --verbose). Dans ce cas, c'est une vraie alerte à remonter en tête de rapport avec sévérité critique. Formuler : "robots.txt inaccessible côté serveur ([DOMAINE]), blocage bot IA suspecté — ticket IT recommandé."
+
+  b) **Échec d'environnement (proxy d'egress, WAF de test, sandbox restrictif)** : la connexion est coupée au niveau de l'infrastructure d'exécution AVANT d'atteindre le serveur cible (ex. `HTTP proxy tunnel` qui répond 403 sur CONNECT, ou message `connect_rejected` d'un proxy local). Dans ce cas, NE PAS traiter comme une alerte critique du site. Formuler dans le rapport : "robots.txt non vérifiable depuis l'environnement d'exécution actuel (limitation proxy d'egress). Vérification à faire manuellement depuis un navigateur externe pour lever le doute."
+
+  Pour distinguer les deux, exécuter au minimum un test curl avec User-Agent Chrome standard (baseline) et vérifier via `curl --verbose` ou `$HTTPS_PROXY/__agentproxy/status` si le refus vient du proxy local ou du serveur distant.
 - Contenu rendu côté serveur (pas JS-only)
 - Schema : FAQPage, HowTo, Article, Organization
 - Stats avec attribution ("Selon [Source] ([Année]), ...") — les stats nues sont dépriorisées

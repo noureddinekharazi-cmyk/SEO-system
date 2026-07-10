@@ -34,7 +34,7 @@ Séquence stricte :
 
 | Zone | Vérifications |
 |---|---|
-| Accès IA | robots.txt (GPTBot, PerplexityBot, ClaudeBot, Google-Extended), contenu JS-only |
+| Accès IA | robots.txt (GPTBot, PerplexityBot, ClaudeBot, Google-Extended) — à vérifier selon la méthodologie du skill ai-visibility (distinction échec serveur réel vs échec d'environnement) ; contenu JS-only |
 | Indexation | canonicals, noindex accidentels, sitemap vs pages réelles, codes 4xx/5xx sur pages clés |
 | Structure | schema présent/valide, Hn hiérarchisés, profondeur de clic des pages money |
 | Performance | temps de réponse des pages clés, poids images |
