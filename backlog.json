@@ -1,1 +1,64 @@
-{"opportunities": []}
+{
+  "opportunities": [
+    {
+      "id": "opp-2026-31-001",
+      "type": "ai_gap",
+      "title": "Angle mort GEO sur \"serrure connectée hôtel\" malgré la meilleure position GSC du groupe 5",
+      "page": "/serrures-d'hotel-electroniques",
+      "query": "serrure connectée hotel",
+      "scores": {"BI": 95, "RP": 55, "AIO": 85, "EF": 75, "MO": 55},
+      "score_detail_note": "BI = page money §4 (base 90) + lead_size_indicator '+5' (terme 'hôtel'). RP = fallback position GSC (7,4 -> bande 7-10 = 55, non vérifié Semrush). AIO = observation réelle WebSearch (concurrents non-prioritaires facilement surpassables : stelo-formation.fr, omnitecsystems.com, deny-security.com). EF = ajout bloc définition/FAQ sur page existante, estimé demi-journée.",
+      "total": 76,
+      "effort": "half_day",
+      "expected_outcome": "Citation IA sur la requête la mieux positionnée en GSC du groupe 5, actuellement un angle mort GEO malgré un bon SEO classique",
+      "status": "backlog",
+      "created": "2026-07-31",
+      "measured_result": null
+    },
+    {
+      "id": "opp-2026-31-002",
+      "type": "ai_gap",
+      "title": "Combler l'écart face à GEZE et Portalp sur \"porte automatique hotel\" (cluster 8 hôtellerie)",
+      "page": "/secteurs/hotellerie",
+      "query": "porte automatique hotel",
+      "scores": {"BI": 95, "RP": 40, "AIO": 85, "EF": 45, "MO": 50},
+      "score_detail_note": "BI = page money §4 (base 90) + lead_size_indicator '+5' (termes 'hôtel'/'hôtellerie'). RP = fallback position GSC (15,3 -> bande 11-15 = 40, non vérifié Semrush). AIO = observation réelle : GEZE (étude de cas client) et Portalp (page marché) cités, contenu surpassable avec un encart référence client. EF = bloc définition + encart référence client, estimé 1 jour.",
+      "total": 67,
+      "effort": "1_day",
+      "expected_outcome": "Citation IA sur une requête cluster 8 où deux concurrents prioritaires (GEZE, Portalp) sont déjà cités et dormakaba absent",
+      "status": "backlog",
+      "created": "2026-07-31",
+      "measured_result": null
+    },
+    {
+      "id": "opp-2026-31-003",
+      "type": "ai_gap",
+      "title": "Remonter du rang 3 au rang 1-2 face à Assa Abloy/DOM Security sur \"cylindre électronique\"",
+      "page": "/cylindres-electroniques",
+      "query": "cylindre électronique",
+      "scores": {"BI": 95, "RP": 15, "AIO": 70, "EF": 95, "MO": 50},
+      "score_detail_note": "BI = page money §4 (base 90-100). RP = fallback position GSC (29,4 -> bande 'autre' = 15, non vérifié Semrush). AIO = observation réelle : dormakaba déjà cité rang 3, Assa Abloy (DOM Security) rang 1 -> gain de rang atteignable. EF = quick win <1h (bloc définition + FAQ en tête de page).",
+      "total": 66,
+      "effort": "quick",
+      "expected_outcome": "Progression du rang 3 vers rang 1-2 sur une requête où dormakaba est déjà cité mais devancé par un concurrent prioritaire",
+      "status": "backlog",
+      "created": "2026-07-31",
+      "measured_result": null
+    },
+    {
+      "id": "opp-2026-31-004",
+      "type": "ai_gap",
+      "title": "Créer un contenu cluster 7 (réglementaire) pour combler le retard SEO+GEO sur \"porte coupe feu fermeture automatique\"",
+      "page": null,
+      "query": "porte coupe feu fermeture automatique",
+      "scores": {"BI": 70, "RP": 15, "AIO": 65, "EF": 20, "MO": 50},
+      "score_detail_note": "BI = considération/qualifiant, adjacent aux pages money cluster 1/7 mais pas une page money directe (pas de terme lead_size_indicator dans la requête). RP = fallback position GSC (29,5 -> bande 'autre' = 15, non vérifié Semrush). AIO = observation réelle : GEZE cité via page thématique dédiée 'unités d'arrêt de portes', bien structurée mais aucune page dormakaba n'existe sur ce sujet. EF = création de page + assets, estimé plusieurs jours.",
+      "total": 46,
+      "effort": "multi_day",
+      "expected_outcome": "Nouvelle page cluster 7 avec bloc définition + tableau normatif, comblant un double retard SEO (pos. 29,5) et GEO (GEZE seul cité)",
+      "status": "backlog",
+      "created": "2026-07-31",
+      "measured_result": null
+    }
+  ]
+}
