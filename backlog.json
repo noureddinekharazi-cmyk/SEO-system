@@ -1,1 +1,134 @@
-{"opportunities": []}
+{
+  "opportunities": [
+    {
+      "id": "opp-2026-35-001",
+      "type": "ai_gap",
+      "subtype": "fr_en_cannibalization",
+      "title": "Cannibalisation FR/EN sur 'serrure hotel' : bloc définition générique + vérification hreflang/canonical",
+      "page": "https://www.dormakaba.com/fr-fr/offre/produits/serrures-de-gestion-hotelieres-et-bornes-transactionnelles/serrures-d'hotel-electroniques",
+      "query": "serrure hotel",
+      "scores": {"BI": 92, "RP": 70, "AIO": 75, "EF": 90, "MO": 50},
+      "overrides": [
+        {"rule": "Cannibalisation sur requête transactionnelle", "delta": 15, "justification": "La citation IA observée le 2026-08-28 pointe vers la page EN (us-en) au lieu de la page FR fr-fr existante et qualitative sur une requête B2B à intention transactionnelle claire ('serrure hotel') — cas concret de cannibalisation interne FR/EN documenté comme risque en attente d'arbitrage au §1 de CLAUDE.md depuis fin juillet 2026."}
+      ],
+      "total": 94,
+      "effort": "quick (<1h pour le bloc définition ; vérification hreflang/canonical séparée, effort tech variable)",
+      "expected_outcome": "Citation IA FR reprise sur 'serrure hotel' au lieu de la version us-en ; sécurise le cluster 8 hôtellerie (page money BI 90-100) pour l'objectif Q3 100 leads/mois",
+      "status": "backlog",
+      "created": "2026-08-28",
+      "measured_result": null,
+      "scoring_notes": "BI = page money catégorie (§4 CLAUDE.md, BI 90-100). RP = fallback position documentée §5 CLAUDE.md (4,9 → bracket 4-6 → RP 70), pas de données Semrush. AIO basé sur observation réelle de citation IA du 2026-08-28 (data/ai-citations/2026-08-28.json), pas un fallback — confiance 🟡 probable (WebSearch, pas test UI direct). MO estimé à 50 (stable) faute d'historique hebdomadaire de citation.",
+      "blocked_by": "Arbitrage humain requis avant exécution : voir décision requise (b) du rapport 2026-W35 — trancher la stratégie FR/EN avant de produire le fix."
+    },
+    {
+      "id": "opp-2026-35-002",
+      "type": "ai_gap",
+      "title": "Angle fabricant B2B sur 'contrôle d'accès entreprise' (lead_size_indicator=high)",
+      "page": "https://www.dormakaba.com/fr-fr/offre/produits/controle-d-acces-et-identification/cylindres-electroniques (ou /lecteurs-controle-d'acces)",
+      "query": "contrôle d'accès entreprise",
+      "scores": {"BI": 70, "RP": 40, "AIO": 75, "EF": 35, "MO": 45},
+      "overrides": [
+        {"rule": "lead_size_indicator = high (terme 'entreprise')", "delta": 5, "justification": "Règle §1 CLAUDE.md — la requête contient 'entreprise', +5 BI déjà intégré dans le score BI=70 ci-dessus (base 65 + 5)."}
+      ],
+      "total": 56,
+      "effort": "1-2 jours (contenu comparatif angle fabricant, différenciation vs intégrateurs)",
+      "expected_outcome": "Ouverture d'un terrain actuellement 100% occupé par des intégrateurs de service (Securitas, Fiducial) sur une requête à forte valeur de lead potentielle",
+      "status": "backlog",
+      "created": "2026-08-28",
+      "measured_result": null,
+      "scoring_notes": "RP = fallback position §5 CLAUDE.md (10,8 → bracket 11-15 → RP 40). AIO basé sur observation réelle 2026-08-28 : requête totalement absente pour dormakaba ET les 3 concurrents prioritaires — fenêtre ouverte mais nécessite un angle différenciant (fabricant vs service), pas une simple fiche produit."
+    },
+    {
+      "id": "opp-2026-35-003",
+      "type": "ai_gap",
+      "title": "Gap concurrentiel Assa Abloy sur 'ferme porte coupe feu' (cluster 7 réglementaire)",
+      "page": "Fiche TV-200 (systèmes issues de secours) ou nouvelle page pilier réglementaire cluster 7",
+      "query": "ferme porte coupe feu",
+      "scores": {"BI": 85, "RP": 40, "AIO": 70, "EF": 40, "MO": 50},
+      "overrides": [],
+      "total": 61,
+      "effort": "1-2 jours (réécriture si page cible existante) à plusieurs jours (si page pilier à créer ex-nihilo)",
+      "expected_outcome": "Réduction du gap face à Assa Abloy sur une requête réglementaire du cluster 7 ; angle prescrit CLAUDE.md §3 = norme + solution conforme",
+      "status": "backlog",
+      "created": "2026-08-28",
+      "measured_result": null,
+      "scoring_notes": "RP = fallback position §5 CLAUDE.md (12,8 → bracket 11-15 → RP 40). AIO basé sur observation réelle 2026-08-28 : Assa Abloy cité avec un hub éditorial structuré (définition + normes NF EN 1154 + typologie), qualité forte donc AIO modéré (70) plutôt que maximal — pas un contenu concurrent 'facilement surpassable'."
+    },
+    {
+      "id": "opp-2026-35-004",
+      "type": "ai_gap",
+      "title": "Gap concurrentiel GEZE sur 'porte automatique hotel' — hub vertical hôtellerie",
+      "page": "https://www.dormakaba.com/fr-fr/secteurs/hotellerie",
+      "query": "porte automatique hotel",
+      "scores": {"BI": 90, "RP": 40, "AIO": 70, "EF": 45, "MO": 45},
+      "overrides": [],
+      "total": 62,
+      "effort": "1-2 jours (bloc FAQ + définition) ; plusieurs jours si références clients nommées à valider avec le commercial",
+      "expected_outcome": "Réduction du gap face à GEZE (Hotel Competence Center) sur le vertical hôtellerie, page money cluster 8, contribue directement à l'objectif Q3 100 leads/mois",
+      "status": "backlog",
+      "created": "2026-08-28",
+      "measured_result": null,
+      "scoring_notes": "RP = fallback position §5 CLAUDE.md (15,3 → bracket 11-15 → RP 40). AIO basé sur observation réelle 2026-08-28 : GEZE cité deux fois (page solution + étude de cas Radisson Blu) sur cette requête, dormakaba absent malgré page money existante."
+    },
+    {
+      "id": "opp-2026-35-005",
+      "type": "ai_gap",
+      "subtype": "ex_nihilo",
+      "title": "Capter 'porte d'intérieur automatique' (ex-nihilo, aucun concurrent prioritaire présent)",
+      "page": "https://www.dormakaba.com/fr-fr/offre/produits/portes-automatiques-et-obstacles-physiques/portes-coulissantes-automatiques",
+      "query": "porte d'intérieur automatique",
+      "scores": {"BI": 90, "RP": 55, "AIO": 65, "EF": 70, "MO": 75},
+      "overrides": [],
+      "total": 72,
+      "effort": "half-day (bloc définition + typologie applique/galandage + bénéfices PMR sur page money existante)",
+      "expected_outcome": "Première citation IA sur une requête émergente ex-nihilo, fenêtre ouverte (Hörmann seul acteur présent, non prioritaire)",
+      "status": "backlog",
+      "created": "2026-08-28",
+      "measured_result": null,
+      "scoring_notes": "RP = fallback position §5 CLAUDE.md (8,3 → bracket 7-10 → RP 55). MO=75 car requête classée 'émergente/ex-nihilo' au §5 CLAUDE.md groupe 2 (pas de série de 4 semaines consécutives vérifiée faute de GSC — à confirmer dès extraction rétablie)."
+    },
+    {
+      "id": "opp-2026-35-006",
+      "type": "ai_gap",
+      "subtype": "ex_nihilo",
+      "title": "Capter 'lecteur de badge' (ex-nihilo, terrain occupé par distributeurs/intégrateurs)",
+      "page": "https://www.dormakaba.com/fr-fr/offre/produits/controle-d-acces-et-identification/lecteurs-controle-d'acces",
+      "query": "lecteur de badge",
+      "scores": {"BI": 90, "RP": 55, "AIO": 65, "EF": 70, "MO": 75},
+      "overrides": [],
+      "total": 72,
+      "effort": "half-day (bloc définition + typologie badges/interfaces sur page money existante)",
+      "expected_outcome": "Première citation IA sur une requête émergente ex-nihilo à fort pattern extractible (guide d'achat structuré chez les intégrateurs actuels)",
+      "status": "backlog",
+      "created": "2026-08-28",
+      "measured_result": null,
+      "scoring_notes": "RP = fallback position §5 CLAUDE.md (9,4 → bracket 7-10 → RP 55). MO=75 pour la même raison que opp-005 (classification émergente/ex-nihilo CLAUDE.md, non confirmée par tendance GSC faute d'extraction)."
+    },
+    {
+      "id": "opp-2026-35-007",
+      "type": "ai_gap",
+      "title": "Contenu comparatif technique pour capter 'groom porte lourde' (×22,6 croissance documentée)",
+      "page": "https://www.dormakaba.com/fr-fr/offre/produits/ferme-portes-et-verrouillages/ferme-portes",
+      "query": "groom porte lourde",
+      "scores": {"BI": 88, "RP": 40, "AIO": 55, "EF": 45, "MO": 90},
+      "overrides": [],
+      "total": 63,
+      "effort": "1-2 jours (contenu comparatif poids de porte → force EN → référence produit, pour sortir du bruit retail)",
+      "expected_outcome": "Percée sur une requête à très forte croissance de volume, actuellement 100% dominée par le retail grand public (aucun fabricant, ni prioritaire ni dormakaba)",
+      "status": "backlog",
+      "created": "2026-08-28",
+      "measured_result": null,
+      "scoring_notes": "RP = fallback position §5 CLAUDE.md (10,4 → bracket 11-15 → RP 40). MO=90 car croissance ×22,6 documentée explicitement au §5 CLAUDE.md groupe 2."
+    }
+  ],
+  "weekly_log": [
+    {
+      "week": "2026-W35",
+      "date": "2026-08-28",
+      "routine": "vendredi",
+      "measured_result_update": "Aucune mise à jour de measured_result cette semaine : le backlog était vide ({\"opportunities\": []}) au début du run — aucun run antérieur n'a persisté dans ce dépôt (data/, reports/, briefs/ sont gitignorés, donc réinitialisés à chaque nouveau container). Il n'existe donc aucune opportunité 'in_progress' ou 'selected' à confronter à un résultat réel. Rien à calibrer prédiction vs réalité cette semaine faute d'historique.",
+      "population_backlog": "7 opportunités nouvelles ajoutées (opp-2026-35-001 à 007), scorées à partir des gaps de citation IA identifiés par ai-visibility-analyst (data/ai-citations/2026-08-28.json) et des pages money/clusters de CLAUDE.md §3-4. RP calculé via le fallback position-only du skill opportunity-scoring (pas de données Semrush disponibles). AIO calculé à partir d'observations réelles de citation IA de la semaine quand disponibles (confiance 🟡 probable, méthodologie WebSearch et non test UI direct), sinon fallback informationnel du skill.",
+      "infra_blockers": "GSC totalement indisponible (setup/gsc-oauth-client.json absent, flow OAuth interactif incompatible headless) ; crawl technique direct impossible (egress réseau bloqué, confirmé non spécifique à dormakaba via baseline sur domaines neutres). Aucune donnée GSC ni technique vérifiée n'a été fabriquée pour compenser."
+    }
+  ]
+}
